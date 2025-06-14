@@ -1,0 +1,7 @@
+{
+  "name": "Pinty_Rest",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
