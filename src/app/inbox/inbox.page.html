@@ -1,0 +1,102 @@
+<ion-content fullscreen>
+  <div class="inbox-header">
+    <h1>Inbox</h1>
+    <ion-icon name="create-outline" class="edit-icon"></ion-icon>
+  </div>
+
+  <div class="section">
+    <div class="section-title">
+      <p>Messages</p>
+      <a class="see-all">See all</a>
+    </div>
+    <div class="invite-box">
+      <div class="icon-bg">
+        <ion-icon name="person-add-outline"></ion-icon>
+      </div>
+      <div class="invite-text">
+        <p class="bold">Invite your friends</p>
+        <p class="sub">Connect to start chatting</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-heading">Updates</p>
+
+    <div class="update-item" *ngFor="let update of updates">
+      <img [src]="update.img" />
+      <div class="update-content">
+        <p class="bold">{{ update.title }}</p>
+        <p class="sub">{{ update.time }}</p>
+      </div>
+      <ion-icon name="ellipsis-vertical-outline" class="dot-icon"></ion-icon>
+    </div>
+  </div>
+</ion-content>
+
+<ion-footer class="no-shadow">
+  <ion-toolbar>
+    <div class="footer-tabs">
+
+      <!-- Home -->
+      <div class="footer-tab" [class.active]="activeTab === 'home'" [routerLink]="['/home']">
+        <ion-icon name="home"></ion-icon>
+        <div class="label">Home</div>
+      </div>
+
+      <!-- Search -->
+      <div class="footer-tab" [class.active]="activeTab === 'search'" [routerLink]="['/search']">
+        <ion-icon name="search"></ion-icon>
+        <div class="label">Search</div>
+      </div>
+
+      <!-- Create (shows modal) -->
+      <div class="footer-tab" (click)="toggleCreateModal()">
+        <ion-icon name="add"></ion-icon>
+        <div class="label">Create</div>
+      </div>
+
+      <!-- Inbox -->
+      <div class="footer-tab" [class.active]="activeTab === 'inbox'" [routerLink]="['/inbox']">
+        <ion-icon name="chatbubble-ellipses"></ion-icon>
+        <div class="label">Inbox</div>
+      </div>
+
+      <!-- Saved (Profile) -->
+      <div class="footer-tab" [class.active]="activeTab === 'saved'" [routerLink]="['/profile']">
+        <ion-icon name="person"></ion-icon>
+        <div class="label">Saved</div>
+      </div>
+      
+    </div>
+  </ion-toolbar>
+</ion-footer>
+
+<!-- Create Modal (shown on click) -->
+<div class="create-bottom-modal" *ngIf="showCreateModal">
+  <div class="modal-header">
+    <ion-icon name="close" (click)="toggleCreateModal()"></ion-icon>
+    <h2>Start creating now</h2>
+  </div>
+  <div class="modal-options">
+    <div class="option">
+      <div class="icon-box">
+        <ion-icon name="pin-outline"></ion-icon>
+      </div>
+      <p>Pin</p>
+    </div>
+    <div class="option">
+      <div class="icon-box">
+        <ion-icon name="cut-outline"></ion-icon>
+      </div>
+      <p>Collage</p>
+    </div>
+    <div class="option">
+      <div class="icon-box">
+        <ion-icon name="grid-outline"></ion-icon>
+      </div>
+      <p>Board</p>
+    </div>
+  </div>
+</div>
+

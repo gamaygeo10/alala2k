@@ -1,0 +1,113 @@
+<ion-content fullscreen>
+  <div class="search-bar-wrapper">
+    <div class="search-bar">
+      <ion-icon name="search-outline" class="search-icon"></ion-icon>
+      <input type="text" placeholder="Search for ideas" />
+      <ion-icon name="camera-outline" class="camera-icon"></ion-icon>
+    </div>
+  </div>
+
+  <!-- Carousel -->
+  <div class="carousel-wrapper">
+  <div class="carousel-track" #carousel (scroll)="onScroll()">
+      <div class="carousel-slide" *ngFor="let img of bannerImages">
+        <img [src]="img" />
+      </div>
+    </div>
+    <div class="dots">
+      <span *ngFor="let item of bannerImages; index as i" class="dot" [class.active]="activeBannerIndex === i"></span>
+    </div>
+  </div>
+
+  <!-- Landscape cards -->
+  <div class="section">
+    <p class="section-label">Discover</p>
+    <h3>Ideas for you</h3>
+    <div class="landscape-scroll">
+      <div class="landscape-card" *ngFor="let item of landscapeCards">
+        <img [src]="item.img" />
+        <div class="landscape-info">
+          <h4>{{ item.title }}</h4>
+          <p>{{ item.subtitle }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Static vertical grid (not scrollable) -->
+  <div class="section">
+    <p class="section-label">Popular Picks</p>
+    <h3>Vertical Highlights</h3>
+    <div class="vertical-grid">
+      <img *ngFor="let img of verticalImages" [src]="img" />
+    </div>
+  </div>
+
+</ion-content>
+
+<ion-footer class="no-shadow">
+  <ion-toolbar>
+    <div class="footer-tabs">
+
+      <!-- Home -->
+      <div class="footer-tab" [class.active]="activeTab === 'home'" [routerLink]="['/home']">
+        <ion-icon name="home"></ion-icon>
+        <div class="label">Home</div>
+      </div>
+
+      <!-- Search -->
+      <div class="footer-tab" [class.active]="activeTab === 'search'" [routerLink]="['/search']">
+        <ion-icon name="search"></ion-icon>
+        <div class="label">Search</div>
+      </div>
+
+      <!-- Create (shows modal) -->
+      <div class="footer-tab" (click)="toggleCreateModal()">
+        <ion-icon name="add"></ion-icon>
+        <div class="label">Create</div>
+      </div>
+
+      <!-- Inbox -->
+      <div class="footer-tab" [class.active]="activeTab === 'inbox'" [routerLink]="['/inbox']">
+        <ion-icon name="chatbubble-ellipses"></ion-icon>
+        <div class="label">Inbox</div>
+      </div>
+
+      <!-- Saved (Profile) -->
+      <div class="footer-tab" [class.active]="activeTab === 'saved'" [routerLink]="['/profile']">
+        <ion-icon name="person"></ion-icon>
+        <div class="label">Saved</div>
+      </div>
+      
+    </div>
+  </ion-toolbar>
+</ion-footer>
+
+<!-- Create Modal (shown on click) -->
+<div class="create-bottom-modal" *ngIf="showCreateModal">
+  <div class="modal-header">
+    <ion-icon name="close" (click)="toggleCreateModal()"></ion-icon>
+    <h2>Start creating now</h2>
+  </div>
+  <div class="modal-options">
+    <div class="option">
+      <div class="icon-box">
+        <ion-icon name="pin-outline"></ion-icon>
+      </div>
+      <p>Pin</p>
+    </div>
+    <div class="option">
+      <div class="icon-box">
+        <ion-icon name="cut-outline"></ion-icon>
+      </div>
+      <p>Collage</p>
+    </div>
+    <div class="option">
+      <div class="icon-box">
+        <ion-icon name="grid-outline"></ion-icon>
+      </div>
+      <p>Board</p>
+    </div>
+  </div>
+</div>
+

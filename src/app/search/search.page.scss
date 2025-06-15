@@ -1,0 +1,207 @@
+/* No header/footer shadow */
+.no-shadow {
+  box-shadow: none !important;
+  --box-shadow: none !important;
+}
+
+/* Search bar */
+.search-bar-wrapper {
+  padding: 12px;
+  background: white;
+}
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: #f1f1f1;
+  padding: 6px 12px;
+  border-radius: 30px;
+}
+.search-bar input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  outline: none;
+}
+.search-icon,
+.camera-icon {
+  font-size: 20px;
+  color: #555;
+}
+.search-icon {
+  margin-right: 8px;
+}
+.camera-icon {
+  margin-left: 8px;
+}
+
+/* Carousel */
+.carousel-wrapper {
+  margin-top: 12px;
+}
+.carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.carousel-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+.carousel-slide img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 12px 0 24px;
+}
+.dot {
+  height: 8px;
+  width: 8px;
+  background-color: #ccc;
+  border-radius: 50%;
+  transition: background-color 0.3s ease;
+}
+.dot.active {
+  background-color: #000;
+}
+
+/* Landscape card row */
+.section {
+  padding: 16px 12px;
+}
+.section-label {
+  color: #888;
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+.section h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+.landscape-scroll {
+  display: flex;
+  overflow-x: auto;
+  gap: 12px;
+}
+.landscape-card {
+  min-width: 240px;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+.landscape-card img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+}
+.landscape-info {
+  padding: 8px 12px;
+}
+.landscape-info h4 {
+  margin: 0;
+  font-size: 16px;
+}
+.landscape-info p {
+  margin: 0;
+  color: #888;
+  font-size: 14px;
+}
+
+/* Grid of vertical images (static) */
+.vertical-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.vertical-grid img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* Footer icons with labels */
+.footer-tabs {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  padding: 4px 0;
+}
+.footer-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #888;
+  font-size: 12px;
+  padding: 4px 0;
+  transition: color 0.2s ease;
+}
+.footer-tab ion-icon {
+  font-size: 22px;
+}
+.footer-tab.active {
+  color: #000;
+}
+.footer-tab.active ion-icon {
+  font-weight: bold;
+}
+
+/* Modal styling */
+.create-bottom-modal {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: #fff;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.15);
+  z-index: 9999;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.modal-header ion-icon {
+  font-size: 22px;
+}
+.modal-header h2 {
+  text-align: center;
+  flex: 1;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.modal-options {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 24px;
+}
+.option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.icon-box {
+  background: #e5e5e5;
+  padding: 16px;
+  border-radius: 16px;
+  margin-bottom: 6px;
+}
+.icon-box ion-icon {
+  font-size: 24px;
+}
+.option p {
+  font-size: 14px;
+  margin: 0;
+}
