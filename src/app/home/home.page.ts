@@ -27,8 +27,8 @@ export class HomePage {
 
   showCreateModal = false;
 
-toggleCreateModal() {
-  this.showCreateModal = !this.showCreateModal;
-}
+  toggleCreateModal() {
+    this.showCreateModal = !this.showCreateModal;
+  }
 
 }
